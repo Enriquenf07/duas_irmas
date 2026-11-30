@@ -1,0 +1,243 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--tinta);
+  box-shadow: 0 4px 0 var(--primaria);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: var(--header-altura);
+}
+
+.header-logo {
+  text-decoration: none;
+  margin-right: auto;
+}
+
+/* ---------- logo ---------- */
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1;
+}
+
+.logo-meeples {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 34px;
+}
+
+.logo-meeple {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 30px;
+  height: 30px;
+}
+
+.logo-meeple-2 {
+  left: 16px;
+  bottom: 4px;
+  width: 26px;
+  height: 26px;
+}
+
+.logo-texto {
+  display: inline-flex;
+  flex-direction: column;
+}
+
+.logo-nome {
+  font-family: var(--fonte-titulo);
+  font-size: 1.55rem;
+  font-weight: 600;
+}
+
+.logo-sub {
+  font-family: var(--fonte-texto);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  margin-top: 3px;
+  color: var(--destaque);
+}
+
+.logo-claro {
+  color: var(--fundo);
+}
+
+.logo-escuro {
+  color: var(--tinta);
+}
+
+.logo-escuro .logo-sub {
+  color: var(--verde-texto);
+}
+
+/* ---------- navegação ---------- */
+
+.nav ul {
+  display: flex;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav a {
+  display: inline-block;
+  padding: 8px 0;
+  color: var(--fundo);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+
+.nav a:hover,
+.nav a.active {
+  border-bottom-color: var(--destaque);
+}
+
+.header-acoes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-carrinho {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  color: var(--fundo);
+  background: var(--tinta-2);
+}
+
+.header-carrinho:hover {
+  background: var(--primaria);
+}
+
+.header-carrinho-qtd {
+  position: absolute;
+  top: -2px;
+  right: -4px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--destaque);
+  color: var(--tinta);
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 22px;
+  text-align: center;
+}
+
+.header-carrinho-qtd.vazio {
+  display: none;
+}
+
+.menu-botao {
+  display: none;
+}
+
+/* ---------- mobile ---------- */
+
+@media (max-width: 860px) {
+  .menu-botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: none;
+    border: 0;
+    color: var(--fundo);
+    cursor: pointer;
+  }
+
+  .menu-icone {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 22px;
+    height: 16px;
+  }
+
+  .menu-icone span {
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    transition:
+      transform 0.25s ease,
+      opacity 0.2s ease;
+  }
+
+  .menu-icone.aberto span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .menu-icone.aberto span:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-icone.aberto span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .nav {
+    position: fixed;
+    inset: calc(var(--header-altura) + 4px) 0 auto;
+    padding: 8px var(--gutter) 24px;
+    background: var(--tinta);
+    box-shadow: 0 12px 24px rgba(43, 33, 64, 0.3);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease,
+      visibility 0.2s;
+  }
+
+  .nav-aberto {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  .nav ul {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .nav a {
+    display: block;
+    padding: 16px 0;
+    font-size: 1.15rem;
+    border-bottom: 1px solid rgba(251, 246, 236, 0.12);
+  }
+
+  .nav a.active {
+    color: var(--destaque);
+    border-bottom-color: rgba(251, 246, 236, 0.12);
+  }
+}
+
+@media (max-width: 380px) {
+  .logo-nome {
+    font-size: 1.3rem;
+  }
+  .logo-meeples {
+    display: none;
+  }
+}

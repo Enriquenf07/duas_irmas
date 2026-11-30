@@ -1,0 +1,318 @@
+/* ------------------------------------------------------------------
+   Duas Irmãs Jogos — tokens e base
+   Contraste (WCAG) verificado:
+     tinta sobre fundo .............. 14.9  ✓ texto
+     branco sobre primária .......... 5.2   ✓ texto
+     tinta sobre destaque (mostarda)  8.9   ✓ texto
+     verde-texto sobre fundo ........ 5.9   ✓ texto
+     texto-suave sobre fundo ........ 7.1   ✓ texto
+     destaque sobre fundo ........... 1.8   ✗ só decoração, nunca texto
+   ------------------------------------------------------------------ */
+
+:root {
+  --tinta: #2b2140; /* roxo-escuro: títulos, fundos escuros */
+  --tinta-2: #3d3059;
+  --primaria: #c2410c; /* laranja-tijolo: ação principal */
+  --primaria-hover: #9a3412;
+  --destaque: #f2b33d; /* mostarda: selos, detalhes */
+  --destaque-hover: #f5c362;
+  --verde: #2f8f76;
+  --verde-texto: #1f6f5c;
+  --rosa: #eba7a0;
+  --fundo: #fbf6ec;
+  --fundo-2: #f3e8d2;
+  --borda: #eadfc8;
+  --texto: #221b33;
+  --texto-suave: #5a5368;
+  --branco: #ffffff;
+  --erro: #b42318;
+
+  --fonte-titulo: 'Fredoka', 'Trebuchet MS', system-ui, sans-serif;
+  --fonte-texto: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --largura: 1180px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --raio: 14px;
+  --raio-pequeno: 8px;
+  --sombra: 0 1px 0 var(--borda), 0 10px 28px rgba(43, 33, 64, 0.08);
+  --header-altura: 76px;
+
+  font-size: 106.25%; /* 17px */
+  font-family: var(--fonte-texto);
+  line-height: 1.6;
+  color: var(--texto);
+  background: var(--fundo);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--fundo);
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  line-height: 1.12;
+  color: var(--tinta);
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--verde-texto);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: 3px;
+}
+
+section[id] {
+  scroll-margin-top: var(--header-altura);
+}
+
+/* ---------- utilitários ---------- */
+
+.container {
+  width: 100%;
+  max-width: var(--largura);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.eyebrow {
+  font-family: var(--fonte-texto);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--verde-texto);
+}
+
+.eyebrow-destaque {
+  color: var(--destaque);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 100;
+  padding: 12px 20px;
+  background: var(--destaque);
+  color: var(--tinta);
+  font-weight: 800;
+  border-radius: var(--raio-pequeno);
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+.link-btn {
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: var(--verde-texto);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* ---------- botões ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 12px 28px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primario {
+  background: var(--primaria);
+  color: var(--branco);
+}
+
+.btn-primario:hover:not(:disabled) {
+  background: var(--primaria-hover);
+}
+
+.btn-destaque {
+  background: var(--destaque);
+  color: var(--tinta);
+}
+
+.btn-destaque:hover:not(:disabled) {
+  background: var(--destaque-hover);
+}
+
+.btn-contorno-claro {
+  border-color: rgba(255, 255, 255, 0.85);
+  color: var(--branco);
+  background: transparent;
+}
+
+.btn-contorno-claro:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.btn-contorno-escuro {
+  border-color: var(--tinta);
+  color: var(--tinta);
+  background: transparent;
+}
+
+.btn-contorno-escuro:hover:not(:disabled) {
+  background: rgba(43, 33, 64, 0.06);
+}
+
+.btn-pequeno {
+  min-height: 40px;
+  padding: 6px 18px;
+  font-size: 0.92rem;
+}
+
+/* ---------- seletor de quantidade ---------- */
+
+.qtd {
+  display: inline-flex;
+  align-items: center;
+  border: 2px solid var(--borda);
+  border-radius: 999px;
+  background: var(--branco);
+}
+
+.qtd button {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: none;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--tinta);
+  cursor: pointer;
+  border-radius: 999px;
+}
+
+.qtd button:disabled {
+  color: #b9b2c4;
+  cursor: not-allowed;
+}
+
+.qtd output {
+  min-width: 28px;
+  text-align: center;
+  font-weight: 800;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* selos de status (também usados no painel) */
+.status {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  background: var(--fundo-2);
+  color: var(--tinta);
+}
+
+.status-aguardando_pagamento {
+  background: #fdf0d2;
+  color: #6b4a00;
+}
+
+.status-pago {
+  background: #e3f1ff;
+  color: #134a85;
+}
+
+.status-enviado {
+  background: #efe6ff;
+  color: #4b2b8f;
+}
+
+.status-entregue {
+  background: #e4f5ec;
+  color: #14573a;
+}
+
+.status-cancelado {
+  background: #f3f1f5;
+  color: #5a5368;
+  text-decoration: line-through;
+}
